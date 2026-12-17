@@ -55,14 +55,11 @@
     .gig-role { justify-self: end; text-align: right; font-size: 11px; color: var(--muted); border: 1px solid var(--line); padding: 7px 10px; border-radius: 999px; }
     .gig-detail { color: var(--muted); font-size: 12px; margin-top: 10px; max-width: 650px; }
     .gallery-section { background: var(--soft); }
-    .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
-    .photo { margin: 0; position: relative; overflow: hidden; background: var(--line); min-height: 210px; }
-    .photo:nth-child(1), .photo:nth-child(4), .photo:nth-child(6) { grid-column: span 7; }
-    .photo:nth-child(2), .photo:nth-child(3), .photo:nth-child(5) { grid-column: span 5; }
-    .photo:nth-child(7), .photo:nth-child(8) { grid-column: span 6; }
-    .photo img { display: block; width: 100%; height: 100%; min-height: 260px; object-fit: cover; transition: transform .5s ease; }
-    .photo:hover img { transform: scale(1.025); }
-    .photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px 14px; color: white; font-size: 11px; letter-spacing: .04em; background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+    /* Four columns on desktop; images retain their original proportions. */
+    .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .photo { margin: 0; overflow: hidden; background: var(--surface); }
+    .photo img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .photo figcaption { padding: 11px 12px 13px; color: var(--muted); font-size: 11px; letter-spacing: .025em; line-height: 1.5; }
     .about-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; }
     .about-copy { color: var(--muted); font-size: 14px; max-width: 680px; }
     .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
@@ -73,6 +70,9 @@
     .email { display: inline-block; border-bottom: 1px solid var(--ink); padding-bottom: 5px; font-size: 13px; margin-top: 22px; }
     footer { border-top: 1px solid var(--line); padding: 20px 0; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
     .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 34px, var(--max)); }
       .nav { min-height: 68px; }
@@ -83,8 +83,7 @@
       section { padding: 66px 0; }
       .gig { grid-template-columns: 90px minmax(0,1fr); gap: 10px 18px; }
       .gig-role { grid-column: 2; justify-self: start; text-align: left; }
-      .photo:nth-child(n) { grid-column: span 12; }
-      .photo img { min-height: 230px; max-height: 420px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .about-grid { grid-template-columns: 1fr; gap: 24px; }
       .contact-row { display: block; }
       .section-head { display: block; }
@@ -98,6 +97,7 @@
       .stat span { font-size: 8px; }
       .gig { grid-template-columns: 1fr; gap: 7px; }
       .gig-role { grid-column: 1; }
+      .gallery { grid-template-columns: 1fr; }
       .footer-row { display: block; }
       .footer-row span { display: block; margin-top: 5px; }
     }
@@ -115,7 +115,6 @@
       </div>
     </div>
   </header>
-
   <main id="top">
     <div class="wrap">
       <section class="hero" aria-labelledby="hero-title">
@@ -130,68 +129,29 @@
           Seremban, Negeri Sembilan, Malaysia
         </aside>
       </section>
-
       <div class="stats" aria-label="Portfolio statistics">
         <div class="stat"><strong>09</strong><span>Gig assignments</span></div>
         <div class="stat"><strong>08</strong><span>Event photographs</span></div>
         <div class="stat"><strong>10+</strong><span>Skills &amp; strengths</span></div>
       </div>
-
       <section id="experience">
         <div class="section-head">
           <div><div class="eyebrow">01 / Selected work</div><h2>Experience</h2></div>
           <p class="section-note">A growing record of event assignments, roles and the environments I've been part of.</p>
         </div>
         <div class="experience">
-          <article class="gig">
-            <div class="gig-date">December 2026</div>
-            <div><h3>BTS Arirang World Tour KL Concert</h3><div class="gig-place">TM Stadium, Bukit Jalil</div><p class="gig-detail">Event operations support, including ticket scanning, ushering, crowd control, merchandise sales and visitor assistance.</p></div>
-            <div class="gig-role">Event Crew</div>
-          </article>
-          <article class="gig">
-            <div class="gig-date">December 2026</div>
-            <div><h3>Limp Bizkit KL Concert</h3><div class="gig-place">Stadium Hoki, Bukit Jalil</div></div>
-            <div class="gig-role">Event Crew · Checkpoint</div>
-          </article>
-          <article class="gig">
-            <div class="gig-date">December 2026</div>
-            <div><h3>ELLA MTR Concert</h3><div class="gig-place">Unifi Arena, Bukit Jalil</div></div>
-            <div class="gig-role">Event Crew · Wristband</div>
-          </article>
-          <article class="gig">
-            <div class="gig-date">November 2026</div>
-            <div><h3>Morgan Jay – Goofy Guy Tour</h3><div class="gig-place">HGHCC Sentul &amp; Mega Star Arena</div></div>
-            <div class="gig-role">Event Crew · Usher</div>
-          </article>
-          <article class="gig">
-            <div class="gig-date">November 2026</div>
-            <div><h3>GWM Gateway</h3><div class="gig-place">Pavilion Bukit Jalil</div></div>
-            <div class="gig-role">Event Crew · Showcase</div>
-          </article>
-          <article class="gig">
-            <div class="gig-date">October 2026</div>
-            <div><h3>Selangor International Business Summit</h3><div class="gig-place">KLCC · including Selangor Techsphere Summit</div><p class="gig-detail">Hall scanning support during the summit, including the Selangor Techsphere Summit programme (14–17 October 2026).</p></div>
-            <div class="gig-role">Event Crew · Hall Scanner</div>
-          </article>
-          <article class="gig">
-            <div class="gig-date">October 2026</div>
-            <div><h3>Cardslah – LahLahLand</h3><div class="gig-place">MIECC</div></div>
-            <div class="gig-role">Event Crew</div>
-          </article>
-          <article class="gig">
-            <div class="gig-date">June–July 2026</div>
-            <div><h3>Big Bad Wolf</h3><div class="gig-place">Terminal 1 Seremban</div></div>
-            <div class="gig-role">Event Crew · Floor</div>
-          </article>
-          <article class="gig">
-            <div class="gig-date">August 2024</div>
-            <div><h3>TROFI eversuM Pop-up</h3><div class="gig-place">Siam Center, Bangkok, Thailand</div></div>
-            <div class="gig-role">Event Crew</div>
-          </article>
+          <article class="gig"><div class="gig-date">December 2026</div><div><h3>BTS Arirang World Tour KL Concert</h3><div class="gig-place">TM Stadium, Bukit Jalil</div><p class="gig-detail">Event operations support, including ticket scanning, ushering, crowd control, merchandise sales and visitor assistance.</p></div><div class="gig-role">Event Crew</div></article>
+          <article class="gig"><div class="gig-date">December 2026</div><div><h3>Limp Bizkit KL Concert</h3><div class="gig-place">Stadium Hoki, Bukit Jalil</div></div><div class="gig-role">Event Crew · Checkpoint</div></article>
+          <article class="gig"><div class="gig-date">December 2026</div><div><h3>ELLA MTR Concert</h3><div class="gig-place">Unifi Arena, Bukit Jalil</div></div><div class="gig-role">Event Crew · Wristband</div></article>
+          <article class="gig"><div class="gig-date">November 2026</div><div><h3>Morgan Jay – Goofy Guy Tour</h3><div class="gig-place">HGHCC Sentul &amp; Mega Star Arena</div></div><div class="gig-role">Event Crew · Usher</div></article>
+          <article class="gig"><div class="gig-date">November 2026</div><div><h3>GWM Gateway</h3><div class="gig-place">Pavilion Bukit Jalil</div></div><div class="gig-role">Event Crew · Showcase</div></article>
+          <article class="gig"><div class="gig-date">October 2026</div><div><h3>Selangor International Business Summit</h3><div class="gig-place">KLCC · including Selangor Techsphere Summit</div><p class="gig-detail">Hall scanning support during the summit, including the Selangor Techsphere Summit programme (14–17 October 2026).</p></div><div class="gig-role">Event Crew · Hall Scanner</div></article>
+          <article class="gig"><div class="gig-date">October 2026</div><div><h3>Cardslah – LahLahLand</h3><div class="gig-place">MIECC</div></div><div class="gig-role">Event Crew</div></article>
+          <article class="gig"><div class="gig-date">June–July 2026</div><div><h3>Big Bad Wolf</h3><div class="gig-place">Terminal 1 Seremban</div></div><div class="gig-role">Event Crew · Floor</div></article>
+          <article class="gig"><div class="gig-date">August 2024</div><div><h3>TROFI eversuM Pop-up</h3><div class="gig-place">Siam Center, Bangkok, Thailand</div></div><div class="gig-role">Event Crew</div></article>
         </div>
       </section>
     </div>
-
     <section class="gallery-section" id="gallery">
       <div class="wrap">
         <div class="section-head">
@@ -210,7 +170,6 @@
         </div>
       </div>
     </section>
-
     <div class="wrap">
       <section id="about">
         <div class="about-grid">
@@ -224,7 +183,6 @@
           </div>
         </div>
       </section>
-
       <section class="contact" id="contact">
         <div class="contact-row">
           <div><div class="eyebrow">04 / Get in touch</div><h2>Let's make the next event a good one.</h2><a class="email" href="mailto:seanyws@gmail.com">seanyws@gmail.com ↗</a></div>
@@ -233,7 +191,6 @@
       </section>
     </div>
   </main>
-
   <footer>
     <div class="wrap footer-row"><div>SEANYWS · GIG JOURNAL</div><span>Personal portfolio · Seremban, Malaysia</span><span>© <span id="year"></span> Sean</span></div>
   </footer>
