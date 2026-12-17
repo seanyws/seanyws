@@ -69,7 +69,7 @@
     .contact h2 { max-width: 600px; }
     .email { display: inline-block; border-bottom: 1px solid var(--ink); padding-bottom: 5px; font-size: 13px; margin-top: 22px; }
     footer { border-top: 1px solid var(--line); padding: 20px 0; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-row { display: flex; justify-content: center; text-align: center; }
     @media (max-width: 900px) {
       .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -98,8 +98,7 @@
       .gig { grid-template-columns: 1fr; gap: 7px; }
       .gig-role { grid-column: 1; }
       .gallery { grid-template-columns: 1fr; }
-      .footer-row { display: block; }
-      .footer-row span { display: block; margin-top: 5px; }
+
     }
   </style>
 </head>
@@ -140,12 +139,12 @@
           <p class="section-note">A growing record of event assignments, roles and the environments I've been part of.</p>
         </div>
         <div class="experience">
-          <article class="gig"><div class="gig-date">December 2026</div><div><h3>BTS Arirang World Tour KL Concert</h3><div class="gig-place">TM Stadium, Bukit Jalil</div><p class="gig-detail">Event operations support, including ticket scanning, ushering, crowd control, merchandise sales and visitor assistance.</p></div><div class="gig-role">Event Crew</div></article>
+          <article class="gig"><div class="gig-date">December 2026</div><div><h3>BTS Arirang World Tour KL Concert</h3><div class="gig-place">TM Stadium, Bukit Jalil</div></div><div class="gig-role">Event Crew</div></article>
           <article class="gig"><div class="gig-date">December 2026</div><div><h3>Limp Bizkit KL Concert</h3><div class="gig-place">Stadium Hoki, Bukit Jalil</div></div><div class="gig-role">Event Crew · Checkpoint</div></article>
           <article class="gig"><div class="gig-date">December 2026</div><div><h3>ELLA MTR Concert</h3><div class="gig-place">Unifi Arena, Bukit Jalil</div></div><div class="gig-role">Event Crew · Wristband</div></article>
           <article class="gig"><div class="gig-date">November 2026</div><div><h3>Morgan Jay – Goofy Guy Tour</h3><div class="gig-place">HGHCC Sentul &amp; Mega Star Arena</div></div><div class="gig-role">Event Crew · Usher</div></article>
           <article class="gig"><div class="gig-date">November 2026</div><div><h3>GWM Gateway</h3><div class="gig-place">Pavilion Bukit Jalil</div></div><div class="gig-role">Event Crew · Showcase</div></article>
-          <article class="gig"><div class="gig-date">October 2026</div><div><h3>Selangor International Business Summit</h3><div class="gig-place">KLCC · including Selangor Techsphere Summit</div><p class="gig-detail">Hall scanning support during the summit, including the Selangor Techsphere Summit programme (14–17 October 2026).</p></div><div class="gig-role">Event Crew · Hall Scanner</div></article>
+          <article class="gig"><div class="gig-date">October 2026</div><div><h3>Selangor International Business Summit</h3><div class="gig-place">KLCC · including Selangor Techsphere Summit</div></div><div class="gig-role">Event Crew · Hall Scanner</div></article>
           <article class="gig"><div class="gig-date">October 2026</div><div><h3>Cardslah – LahLahLand</h3><div class="gig-place">MIECC</div></div><div class="gig-role">Event Crew</div></article>
           <article class="gig"><div class="gig-date">June–July 2026</div><div><h3>Big Bad Wolf</h3><div class="gig-place">Terminal 1 Seremban</div></div><div class="gig-role">Event Crew · Floor</div></article>
           <article class="gig"><div class="gig-date">August 2024</div><div><h3>TROFI eversuM Pop-up</h3><div class="gig-place">Siam Center, Bangkok, Thailand</div></div><div class="gig-role">Event Crew</div></article>
@@ -192,9 +191,11 @@
     </div>
   </main>
   <footer>
-    <div class="wrap footer-row"><div>SEANYWS · GIG JOURNAL</div><span>Personal portfolio · Seremban, Malaysia</span><span>© <span id="year"></span> Sean</span></div>
+    <div class="wrap footer-row">© <span id="year"> </span>&nbsp;SEANYWS · GIG JOURNAL</div>
   </footer>
   <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     const root = document.documentElement;
     const toggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('gig-journal-theme');
@@ -205,7 +206,6 @@
       else root.setAttribute('data-theme', next);
       localStorage.setItem('gig-journal-theme', next);
     });
-    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
