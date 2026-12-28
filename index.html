@@ -32,6 +32,13 @@
     .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
     .nav-links a:hover, .text-link:hover { color: var(--ink); }
     .theme-btn { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 12px; font-size: 11px; cursor: pointer; }
+    .mobile-nav { display: none; position: relative; }
+    .mobile-nav summary { list-style: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 11px; cursor: pointer; }
+    .mobile-nav summary::-webkit-details-marker { display: none; }
+    .mobile-nav nav { position: absolute; z-index: 2; top: calc(100% + 8px); right: 0; min-width: 140px; padding: 6px; background: var(--surface); border: 1px solid var(--line); }
+    .mobile-nav nav a { display: block; padding: 9px 12px; font-size: 12px; color: var(--ink); }
+    .mobile-nav nav a:hover { background: var(--soft); }
+    .mobile-nav summary:focus-visible, .mobile-nav a:focus-visible, .theme-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
     .hero { padding: 104px 0 72px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 48px; align-items: end; }
     .eyebrow { color: var(--muted); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 650; }
     h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 8vw, 100px); letter-spacing: -.055em; line-height: .98; margin: 22px 0 26px; }
@@ -89,8 +96,19 @@
       .section-head { display: block; }
       .section-note { margin-top: 15px; }
     }
+    @media (min-width: 431px) and (max-width: 560px) {
+      .nav { flex-wrap: wrap; gap: 0 12px; padding: 12px 0; }
+      .nav-right { display: contents; }
+      .theme-btn { order: 1; margin-left: auto; }
+      .nav-links { order: 2; flex-basis: 100%; padding-top: 10px; }
+    }
     @media (max-width: 430px) {
       .nav-links { display: none; }
+      .mobile-nav { display: block; }
+      .nav { gap: 8px; }
+      .nav-right { gap: 8px; }
+      .brand { font-size: 11px; letter-spacing: .1em; }
+      h1 { overflow-wrap: anywhere; }
       .stats { grid-template-columns: repeat(3,1fr); }
       .stat + .stat { padding-left: 12px; }
       .stat strong { font-size: 27px; }
@@ -99,6 +117,10 @@
       .gig-role { grid-column: 1; }
       .gallery { grid-template-columns: 1fr; }
 
+    }
+    @media (max-width: 350px) {
+      .nav { flex-wrap: wrap; padding: 10px 0; }
+      .nav-right { margin-left: auto; }
     }
   </style>
 </head>
@@ -110,6 +132,12 @@
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#experience">Experience</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
         </nav>
+        <details class="mobile-nav" id="mobileNav">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            <a href="#experience">Experience</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
+          </nav>
+        </details>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">◐ Theme</button>
       </div>
     </div>
@@ -201,12 +229,34 @@
     const root = document.documentElement;
     const toggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('gig-journal-theme');
-    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    if (savedTheme === 'dark') root.setAttribute('data-theme', 'dark');
+    function updateThemeLabel() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      toggle.setAttribute('aria-label', dark ? 'Current theme: dark. Switch to light theme' : 'Current theme: light. Switch to dark theme');
+    }
+    updateThemeLabel();
     toggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       if (next === 'light') root.removeAttribute('data-theme');
       else root.setAttribute('data-theme', next);
+      updateThemeLabel();
       localStorage.setItem('gig-journal-theme', next);
+    });
+    const mobileNav = document.getElementById('mobileNav');
+    mobileNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) mobileNav.open = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (!mobileNav.contains(event.target)) mobileNav.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileNav.open) {
+        mobileNav.open = false;
+        mobileNav.querySelector('summary').focus();
+      }
+    });
+    window.matchMedia('(max-width: 430px)').addEventListener('change', (event) => {
+      if (!event.matches) mobileNav.open = false;
     });
   </script>
 </body>
